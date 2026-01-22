@@ -1,0 +1,630 @@
+/* Responsive Styles - Mobile and Tablet Support */
+
+/* Tablet Portrait (768px and below) */
+@media screen and (max-width: 768px) {
+    .app-container {
+        padding: 10px;
+    }
+
+    .app-header h1 {
+        font-size: 1.8rem;
+    }
+
+    .app-header .subtitle {
+        font-size: 1rem;
+    }
+
+    /* Study Controls */
+    .study-controls {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .mode-buttons {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .mode-btn, .speed-btn {
+        padding: 8px 15px;
+        font-size: 0.9rem;
+    }
+
+    .auto-run-controls {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    /* Main Content */
+    .main-content {
+        flex-direction: column;
+    }
+
+    /* Topic Sidebar */
+    .topic-sidebar {
+        width: 100%;
+        max-height: none;
+    }
+
+    .sidebar-content {
+        max-height: 300px;
+    }
+
+    .sidebar-content.hidden {
+        max-height: 0;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    /* Flashcard */
+    .flashcard-container {
+        height: 280px;
+    }
+
+    .card-content {
+        font-size: 2.5rem;
+    }
+
+    .card-content.small-text {
+        font-size: 1.5rem;
+    }
+
+    .card-content.medium-text {
+        font-size: 1.8rem;
+    }
+
+    /* Navigation */
+    .nav-controls {
+        gap: 10px;
+    }
+
+    .nav-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+    }
+
+    .nav-btn.play-btn {
+        width: 65px;
+        height: 65px;
+        font-size: 1.6rem;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stat-value {
+        font-size: 1.5rem;
+    }
+
+    /* Footer */
+    .app-footer {
+        flex-wrap: wrap;
+    }
+
+    .footer-btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+
+    /* Answer Buttons */
+    .answer-btn {
+        padding: 12px 25px;
+        font-size: 1rem;
+    }
+}
+
+/* Mobile (480px and below) */
+@media screen and (max-width: 480px) {
+    html {
+        font-size: 14px;
+    }
+
+    .app-container {
+        padding: 8px;
+    }
+
+    .app-header {
+        padding: 15px;
+    }
+
+    .app-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .app-header .subtitle {
+        font-size: 0.9rem;
+    }
+
+    /* Study Controls */
+    .study-controls {
+        padding: 10px;
+    }
+
+    .mode-buttons {
+        width: 100%;
+    }
+
+    .mode-btn {
+        flex: 1;
+        padding: 8px 10px;
+        font-size: 0.8rem;
+    }
+
+    .speed-btn {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+    }
+
+    .auto-label, .toggle-label {
+        font-size: 0.85rem;
+    }
+
+    /* Toggle Switch */
+    .toggle-switch {
+        width: 50px;
+        height: 28px;
+    }
+
+    .toggle-slider:before {
+        height: 20px;
+        width: 20px;
+    }
+
+    .toggle-switch input:checked + .toggle-slider:before {
+        transform: translateX(22px);
+    }
+
+    /* Topic Sidebar */
+    .sidebar-header {
+        padding: 12px 15px;
+    }
+
+    .sidebar-header h2 {
+        font-size: 1.1rem;
+    }
+
+    .sidebar-content {
+        padding: 10px;
+        max-height: 250px;
+    }
+
+    .checkbox-label {
+        font-size: 0.9rem;
+        padding: 6px 0;
+    }
+
+    .checkmark {
+        height: 20px;
+        width: 20px;
+        min-width: 20px;
+    }
+
+    .category-header {
+        font-size: 0.95rem;
+    }
+
+    /* Flashcard Area */
+    .flashcard-area {
+        padding: 15px;
+    }
+
+    .current-topic {
+        font-size: 1rem;
+        padding: 8px 15px;
+    }
+
+    /* Flashcard */
+    .flashcard-container {
+        height: 240px;
+        max-width: 100%;
+    }
+
+    .flashcard-front,
+    .flashcard-back {
+        padding: 20px;
+        border-radius: 15px;
+    }
+
+    .card-content {
+        font-size: 2rem;
+    }
+
+    .card-content.small-text {
+        font-size: 1.2rem;
+    }
+
+    .card-content.medium-text {
+        font-size: 1.5rem;
+    }
+
+    .card-content.word-problem {
+        font-size: 1.1rem;
+    }
+
+    .card-hint {
+        font-size: 0.8rem;
+        bottom: 10px;
+    }
+
+    /* Timer */
+    .timer-display {
+        font-size: 1.5rem;
+        padding: 8px 20px;
+    }
+
+    /* Progress */
+    .progress-container {
+        margin: 15px 0;
+    }
+
+    .progress-bar {
+        height: 10px;
+    }
+
+    .progress-text {
+        font-size: 1rem;
+    }
+
+    /* Navigation */
+    .nav-controls {
+        gap: 8px;
+        margin-top: 15px;
+    }
+
+    .nav-btn {
+        width: 45px;
+        height: 45px;
+        font-size: 1rem;
+    }
+
+    .nav-btn.play-btn {
+        width: 55px;
+        height: 55px;
+        font-size: 1.4rem;
+    }
+
+    /* Score Display */
+    .score-display {
+        gap: 15px;
+        padding: 10px 20px;
+    }
+
+    .score-label {
+        font-size: 0.8rem;
+    }
+
+    .score-value {
+        font-size: 1.2rem;
+    }
+
+    /* Answer Buttons */
+    .answer-buttons {
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+    }
+
+    .answer-btn {
+        padding: 12px 20px;
+        font-size: 1rem;
+        width: 100%;
+    }
+
+    /* Stats Dashboard */
+    .stats-dashboard {
+        padding: 15px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 15px 10px;
+    }
+
+    .stat-value {
+        font-size: 1.3rem;
+    }
+
+    .stat-label {
+        font-size: 0.8rem;
+    }
+
+    /* Celebration */
+    .celebration-content {
+        padding: 30px 40px;
+        margin: 20px;
+    }
+
+    .celebration .stars {
+        font-size: 2rem;
+    }
+
+    .celebration h2 {
+        font-size: 1.8rem;
+    }
+
+    .celebration p {
+        font-size: 1rem;
+    }
+
+    .celebration-btn {
+        padding: 12px 30px;
+        font-size: 1rem;
+    }
+
+    /* Footer */
+    .app-footer {
+        gap: 10px;
+        padding: 15px 10px;
+    }
+
+    .footer-btn {
+        padding: 8px 15px;
+        font-size: 0.85rem;
+        flex: 1;
+        min-width: 100px;
+    }
+
+    /* Visual Elements */
+    .clock-display {
+        width: 80px;
+        height: 80px;
+    }
+
+    .coin {
+        width: 40px;
+        height: 40px;
+        font-size: 0.7rem;
+    }
+
+    .coin.dime {
+        width: 35px;
+        height: 35px;
+    }
+
+    .coin.quarter {
+        width: 45px;
+        height: 45px;
+    }
+}
+
+/* Small Mobile (360px and below) */
+@media screen and (max-width: 360px) {
+    .app-header h1 {
+        font-size: 1.3rem;
+    }
+
+    .mode-btn {
+        padding: 6px 8px;
+        font-size: 0.75rem;
+    }
+
+    .flashcard-container {
+        height: 200px;
+    }
+
+    .card-content {
+        font-size: 1.6rem;
+    }
+
+    .card-content.small-text {
+        font-size: 1rem;
+    }
+
+    .nav-btn {
+        width: 40px;
+        height: 40px;
+    }
+
+    .nav-btn.play-btn {
+        width: 50px;
+        height: 50px;
+    }
+}
+
+/* Landscape Mode */
+@media screen and (max-height: 500px) and (orientation: landscape) {
+    .app-header {
+        padding: 10px;
+        margin-bottom: 10px;
+    }
+
+    .app-header h1 {
+        font-size: 1.3rem;
+    }
+
+    .app-header .subtitle {
+        display: none;
+    }
+
+    .study-controls {
+        padding: 8px;
+        margin-bottom: 10px;
+    }
+
+    .main-content {
+        flex-direction: row;
+    }
+
+    .topic-sidebar {
+        width: 200px;
+        max-height: calc(100vh - 150px);
+    }
+
+    .flashcard-container {
+        height: 180px;
+    }
+
+    .card-content {
+        font-size: 1.8rem;
+    }
+
+    .nav-controls {
+        margin-top: 10px;
+    }
+
+    .nav-btn {
+        width: 40px;
+        height: 40px;
+    }
+
+    .nav-btn.play-btn {
+        width: 50px;
+        height: 50px;
+    }
+
+    .app-footer {
+        padding: 10px;
+        margin-top: 10px;
+    }
+}
+
+/* Print Styles */
+@media print {
+    body {
+        background: white;
+    }
+
+    .app-container {
+        max-width: none;
+    }
+
+    .study-controls,
+    .topic-sidebar,
+    .nav-controls,
+    .app-footer,
+    .timer-display,
+    .score-display,
+    .answer-buttons,
+    .stats-dashboard,
+    .celebration {
+        display: none !important;
+    }
+
+    .flashcard-area {
+        box-shadow: none;
+    }
+
+    .flashcard-container {
+        page-break-inside: avoid;
+    }
+
+    .flashcard-front,
+    .flashcard-back {
+        box-shadow: none;
+        border: 2px solid #333;
+    }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+    :root {
+        --primary-color: #0066cc;
+        --secondary-color: #008800;
+        --text-primary: #000;
+    }
+
+    .flashcard-front,
+    .flashcard-back {
+        border-width: 5px;
+    }
+
+    .card-content {
+        font-weight: 800;
+    }
+
+    button {
+        border-width: 3px;
+    }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .flashcard {
+        transition: none;
+    }
+
+    .flashcard.flipped {
+        transform: none;
+    }
+
+    .flashcard.flipped .flashcard-front {
+        display: none;
+    }
+
+    .flashcard.flipped .flashcard-back {
+        transform: none;
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --background-color: #1a1a2e;
+        --text-primary: #eee;
+        --text-secondary: #aaa;
+    }
+
+    body {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    }
+
+    .app-header,
+    .study-controls,
+    .topic-sidebar,
+    .flashcard-area,
+    .stats-dashboard {
+        background: #2d2d44;
+        color: #eee;
+    }
+
+    .mode-btn, .speed-btn, .footer-btn {
+        background: #2d2d44;
+        color: #eee;
+        border-color: #4a90d9;
+    }
+
+    .sidebar-content {
+        background: #2d2d44;
+    }
+
+    .category-header {
+        color: #7eb8ff;
+    }
+
+    .checkbox-label {
+        color: #eee;
+    }
+
+    .checkmark {
+        background-color: #444;
+        border-color: #555;
+    }
+
+    .current-topic {
+        background: #3d5a80;
+        color: #eee;
+    }
+
+    .stat-card {
+        background: #3d5a80;
+    }
+
+    .card-hint {
+        color: #666;
+    }
+}

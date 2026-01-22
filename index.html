@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Sense Flashcards - Grade 2-3 Practice</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/flashcard.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1>Number Sense Flashcards</h1>
+            <p class="subtitle">Grade 2-3 Practice</p>
+        </header>
+
+        <!-- Study Mode Controls -->
+        <div class="study-controls">
+            <div class="mode-buttons">
+                <button class="mode-btn active" data-mode="straight">Straight List</button>
+                <button class="mode-btn" data-mode="random">Random List</button>
+                <button class="mode-btn" data-mode="loop">Loop</button>
+            </div>
+            <div class="auto-run-controls">
+                <span class="auto-label">Auto Run:</span>
+                <button class="speed-btn active" data-speed="0">Off</button>
+                <button class="speed-btn" data-speed="3000">Slow</button>
+                <button class="speed-btn" data-speed="1000">Fast</button>
+            </div>
+            <div class="timer-toggle">
+                <label class="toggle-switch">
+                    <input type="checkbox" id="timedMode">
+                    <span class="toggle-slider"></span>
+                </label>
+                <span class="toggle-label">Timed Mode</span>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <!-- Topic Selector Sidebar -->
+            <aside class="topic-sidebar" id="topicSidebar">
+                <div class="sidebar-header" id="sidebarToggle">
+                    <h2>Topics</h2>
+                    <span class="toggle-arrow">▼</span>
+                </div>
+                <div class="sidebar-content" id="sidebarContent">
+                    <div class="select-all-container">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="selectAll" checked>
+                            <span class="checkmark"></span>
+                            Select All / Deselect All
+                        </label>
+                    </div>
+                    <div class="topics-list" id="topicsList">
+                        <!-- Topics will be populated by JavaScript -->
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Flashcard Area -->
+            <main class="flashcard-area">
+                <!-- Current Topic Display -->
+                <div class="current-topic" id="currentTopic">All Topics Selected</div>
+
+                <!-- Timer Display (hidden by default) -->
+                <div class="timer-display hidden" id="timerDisplay">
+                    <span class="timer-value" id="timerValue">0:00</span>
+                </div>
+
+                <!-- Flashcard Container -->
+                <div class="flashcard-container" id="flashcardContainer">
+                    <div class="flashcard" id="flashcard">
+                        <div class="flashcard-inner" id="flashcardInner">
+                            <div class="flashcard-front">
+                                <div class="card-content" id="questionContent">
+                                    Click "Start" to begin!
+                                </div>
+                                <div class="card-hint">Click card to flip</div>
+                            </div>
+                            <div class="flashcard-back">
+                                <div class="card-content" id="answerContent">
+                                    Answer
+                                </div>
+                                <div class="card-hint">Click card to flip back</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress Display -->
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span id="currentCardNum">0</span> / <span id="totalCards">0</span>
+                    </div>
+                </div>
+
+                <!-- Navigation Controls -->
+                <div class="nav-controls">
+                    <button class="nav-btn" id="rewindBtn" title="Go to start">⏮</button>
+                    <button class="nav-btn" id="prevBtn" title="Previous card">◀</button>
+                    <button class="nav-btn play-btn" id="playBtn" title="Start/Pause">▶</button>
+                    <button class="nav-btn" id="nextBtn" title="Next card">▶</button>
+                    <button class="nav-btn" id="fastForwardBtn" title="Go to end">⏭</button>
+                </div>
+
+                <!-- Score Display (for timed mode) -->
+                <div class="score-display hidden" id="scoreDisplay">
+                    <div class="score-item">
+                        <span class="score-label">Correct:</span>
+                        <span class="score-value" id="correctCount">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">Total Time:</span>
+                        <span class="score-value" id="totalTime">0:00</span>
+                    </div>
+                </div>
+
+                <!-- Answer Buttons (for timed mode) -->
+                <div class="answer-buttons hidden" id="answerButtons">
+                    <button class="answer-btn correct-btn" id="correctBtn">✓ Got it!</button>
+                    <button class="answer-btn wrong-btn" id="wrongBtn">✗ Missed it</button>
+                </div>
+            </main>
+        </div>
+
+        <!-- Statistics Dashboard (initially hidden) -->
+        <div class="stats-dashboard hidden" id="statsDashboard">
+            <h2>Practice Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalSessions">0</div>
+                    <div class="stat-label">Total Sessions</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="totalCardsStudied">0</div>
+                    <div class="stat-label">Cards Studied</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="averageScore">0%</div>
+                    <div class="stat-label">Average Score</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="currentStreak">0</div>
+                    <div class="stat-label">Day Streak</div>
+                </div>
+            </div>
+            <div class="missed-problems" id="missedProblems">
+                <h3>Problems to Review</h3>
+                <ul id="missedList"></ul>
+            </div>
+        </div>
+
+        <!-- Celebration Overlay -->
+        <div class="celebration hidden" id="celebration">
+            <div class="celebration-content">
+                <div class="stars">⭐ ⭐ ⭐</div>
+                <h2>Great Job!</h2>
+                <p id="celebrationMessage">You completed the set!</p>
+                <button class="celebration-btn" id="celebrationBtn">Continue</button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <button class="footer-btn" id="statsBtn">📊 Stats</button>
+            <button class="footer-btn" id="testModeBtn">📝 Test Mode</button>
+            <button class="footer-btn" id="resetBtn">🔄 Reset</button>
+        </footer>
+    </div>
+
+    <script src="scripts/flashcards.js"></script>
+    <script src="scripts/timer.js"></script>
+    <script src="scripts/stats.js"></script>
+    <script src="scripts/app.js"></script>
+</body>
+</html>
